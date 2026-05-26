@@ -1,0 +1,3 @@
+panel,key,rows_with_duplicated_keys,duplicated_keys,fully_identical_extra_rows,keys_only_identical,keys_conflicting
+year_panel_staging,canonical_name-year,953,382,208,19,363
+month_panel_staging,canonical_name-date,7984,2369,5613,2367,2

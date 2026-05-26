@@ -1,0 +1,13 @@
+model,comparison,p_value
+anova_log_real_vrp,Pool vs Year FE,0.046818049913150896
+anova_log_real_vrp,Year FE vs Slopes,0.9614491812934258
+anova_log_vrp_per_capita,Pool vs Year FE,1.2904993792156884e-4
+anova_log_vrp_per_capita,Year FE vs Slopes,0.9589595936690122
+anova_log_cons_electro,Pool vs Year FE,2.7048166397352486e-5
+anova_log_cons_electro,Year FE vs Slopes,0.9988035913637696
+anova_growth_real_vrp,Pool vs Year FE,9.968514806389863e-14
+anova_growth_real_vrp,Year FE vs Slopes,0.19225112903342978
+anova_growth_vrp_per_capita,Pool vs Year FE,3.4664248288800316e-42
+anova_growth_vrp_per_capita,Year FE vs Slopes,0.24900077260076128
+anova_growth_cons_electro,Pool vs Year FE,3.1316573484670125e-16
+anova_growth_cons_electro,Year FE vs Slopes,0.0013463692277370974
