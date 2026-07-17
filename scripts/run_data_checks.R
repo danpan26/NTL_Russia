@@ -18,6 +18,7 @@ month_panel_staging <- build_month_panel(econ_month, ntl_month, crosswalk)
 year_model_real_vrp <- prepare_year_model_panel(year_panel_staging, target = "real_vrp", ntl_metric = "sum")
 year_model_vrp_per_capita <- prepare_year_model_panel(year_panel_staging, target = "vrp_per_capita", ntl_metric = "sum")
 year_model_cons_electro <- prepare_year_model_panel(year_panel_staging, target = "cons_electro", ntl_metric = "sum")
+year_model_ivbo <- prepare_year_model_panel(year_panel_staging, target = "ivbo", ntl_metric = "sum")
 month_model_ivbo <- prepare_month_model_panel(month_panel_staging, target = "ivbo", ntl_metric = "sum_raw_yoy")
 month_model_ivbo_1pct_w10 <- prepare_month_model_panel(month_panel_staging, target = "ivbo", ntl_metric = "sum_1pct_yoy_w_10")
 
@@ -37,6 +38,8 @@ model_key_checks <- dplyr::bind_rows(
     dplyr::mutate(panel = "year_model_vrp_per_capita", .before = 1),
   check_unique_keys(year_model_cons_electro, c("canonical_name", "year")) |>
     dplyr::mutate(panel = "year_model_cons_electro", .before = 1),
+  check_unique_keys(year_model_ivbo, c("canonical_name", "year")) |>
+    dplyr::mutate(panel = "year_model_ivbo", .before = 1),
   check_unique_keys(month_model_ivbo, c("canonical_name", "date")) |>
     dplyr::mutate(panel = "month_model_ivbo_raw_yoy", .before = 1),
   check_unique_keys(month_model_ivbo_1pct_w10, c("canonical_name", "date")) |>
@@ -45,7 +48,7 @@ model_key_checks <- dplyr::bind_rows(
 
 year_missing <- check_missing_share(
   year_panel_staging,
-  c("canonical_name", "real_vrp", "vrp_per_capita", "cons_electro", "sum", "sum_yoy", "cf_cvg")
+  c("canonical_name", "real_vrp", "vrp_per_capita", "ivbo", "sum", "sum_yoy", "cf_cvg")
 )
 month_missing <- check_missing_share(
   month_panel_staging,
@@ -85,6 +88,7 @@ readr::write_csv(month_missing, "outputs/checks/month_missing_share.csv")
 readr::write_csv(year_model_real_vrp, "outputs/data/year_model_real_vrp.csv")
 readr::write_csv(year_model_vrp_per_capita, "outputs/data/year_model_vrp_per_capita.csv")
 readr::write_csv(year_model_cons_electro, "outputs/data/year_model_cons_electro.csv")
+readr::write_csv(year_model_ivbo, "outputs/data/year_model_ivbo.csv")
 readr::write_csv(month_panel_staging, "outputs/data/month_panel_staging.csv")
 readr::write_csv(month_model_ivbo, "outputs/data/month_model_ivbo_raw_yoy.csv")
 readr::write_csv(month_model_ivbo_1pct_w10, "outputs/data/month_model_ivbo.csv")

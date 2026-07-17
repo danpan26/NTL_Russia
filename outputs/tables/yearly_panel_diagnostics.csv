@@ -1,0 +1,16 @@
+model,target,specification,frequency,period_start,period_end,test,statistic,p_value,note
+real_vrp_log_level,real_vrp,log_level,yearly,2016,2021,f_test_fe_vs_pooling,1617.2201131102738,0,F test for twoways effects
+real_vrp_log_level,real_vrp,log_level,yearly,2016,2021,bp_test_pooling_vs_panel,1054.5015631371489,2.5580000987152479e-231,Lagrange Multiplier Test -  (Breusch-Pagan)
+real_vrp_log_level,real_vrp,log_level,yearly,2016,2021,hausman_fe_vs_re,184.9356950150364,6.945828789571176e-41,Hausman Test
+real_vrp_growth,real_vrp,growth,yearly,2016,2021,f_test_fe_vs_pooling,2.9496786779285222,1.1249955957648904e-12,F test for twoways effects
+real_vrp_growth,real_vrp,growth,yearly,2016,2021,bp_test_pooling_vs_panel,0.3121984879227248,0.5763342283891592,Lagrange Multiplier Test -  (Breusch-Pagan)
+real_vrp_growth,real_vrp,growth,yearly,2016,2021,hausman_fe_vs_re,0.6784186019961633,0.7123333414062195,Hausman Test
+vrp_per_capita_log_level,vrp_per_capita,log_level,yearly,2016,2024,f_test_fe_vs_pooling,527.1350819500368,0,F test for twoways effects
+vrp_per_capita_log_level,vrp_per_capita,log_level,yearly,2016,2024,bp_test_pooling_vs_panel,1580.4703670835409,0,Lagrange Multiplier Test -  (Breusch-Pagan)
+vrp_per_capita_log_level,vrp_per_capita,log_level,yearly,2016,2024,hausman_fe_vs_re,262.6924484041488,9.058569280998295e-58,Hausman Test
+vrp_per_capita_growth,vrp_per_capita,growth,yearly,2016,2024,f_test_fe_vs_pooling,3.980429896748035,3.379076680026724e-23,F test for twoways effects
+vrp_per_capita_growth,vrp_per_capita,growth,yearly,2016,2024,bp_test_pooling_vs_panel,8.659323250823633,0.003253921237369852,Lagrange Multiplier Test -  (Breusch-Pagan)
+vrp_per_capita_growth,vrp_per_capita,growth,yearly,2016,2024,hausman_fe_vs_re,0.14925924260769252,0.9280871663933427,Hausman Test
+ivbo_index_vs_ntl_yoy,ivbo,index_vs_ntl_yoy,yearly,2018,2025,f_test_fe_vs_pooling,2.852412007705011,3.198379353602223e-13,F test for twoways effects
+ivbo_index_vs_ntl_yoy,ivbo,index_vs_ntl_yoy,yearly,2018,2025,bp_test_pooling_vs_panel,16.210762929846315,5.667122394924509e-5,Lagrange Multiplier Test -  (Breusch-Pagan)
+ivbo_index_vs_ntl_yoy,ivbo,index_vs_ntl_yoy,yearly,2018,2025,hausman_fe_vs_re,2.2540984426797714,0.32398786378667616,Hausman Test

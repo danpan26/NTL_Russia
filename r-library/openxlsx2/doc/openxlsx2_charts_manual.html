@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Add charts to a workbook</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Add charts to a workbook</h1>
+
+
+
+<p>The following manual will present various ways to add plots and
+charts to <code>openxlsx2</code> worksheets and even chartsheets. This
+assumes that you have basic knowledge how to handle
+<code>openxlsx2</code> and are familiar with either the default
+<code>R</code> <code>graphics</code> functions like <code>plot()</code>
+or <code>barplot()</code> and <code>grDevices</code>, or with the
+packages <code>{ggplot2}</code>, <code>{rvg}</code> or
+<code>{mschart}</code>. There are plenty of other manuals that cover
+using these better than we could ever tell you to.</p>
+<div id="section" class="section level1">
+<h1></h1>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(openxlsx2) <span class="co"># openxlsx2 &gt;= 0.4 for mschart and rvg support</span></span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="do">## create a workbook</span></span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>wb <span class="ot">&lt;-</span> <span class="fu">wb_workbook</span>()</span></code></pre></div>
+<div id="add-plot-to-workbook" class="section level2">
+<h2>Add plot to workbook</h2>
+<p>You can include any image in PNG or JPEG format. Simply open a device
+and save the output and pass it to the worksheet with
+<code>wb_add_image()</code>.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>myplot <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="at">fileext =</span> <span class="st">&quot;.jpg&quot;</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="fu">jpeg</span>(myplot)</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">plot</span>(AirPassengers))</span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="co">#&gt; NULL</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="fu">dev.off</span>()</span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="co">#&gt; png </span></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="co">#&gt;   2</span></span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="co"># Add basic plots to the workbook</span></span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a>wb<span class="sc">$</span><span class="fu">add_worksheet</span>(<span class="st">&quot;add_image&quot;</span>)<span class="sc">$</span><span class="fu">add_image</span>(<span class="at">file =</span> myplot)</span></code></pre></div>
+</div>
+<div id="add-ggplot2-plot-to-workbook" class="section level2">
+<h2>Add <code>{ggplot2}</code> plot to workbook</h2>
+<p>You can include <code>{ggplot2}</code> plots similar to how you would
+include them with <code>openxlsx</code>. Call the plot first and
+afterwards use <code>wb_add_plot()</code>.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">&quot;ggplot2&quot;</span>)) {</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(mtcars, <span class="fu">aes</span>(<span class="at">x =</span> mpg, <span class="at">fill =</span> <span class="fu">as.factor</span>(gear))) <span class="sc">+</span></span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>  <span class="fu">ggtitle</span>(<span class="st">&quot;Distribution of Gas Mileage&quot;</span>) <span class="sc">+</span></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a>  <span class="fu">geom_density</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="fu">print</span>(p)</span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a><span class="co"># Add ggplot to the workbook</span></span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a>wb<span class="sc">$</span><span class="fu">add_worksheet</span>(<span class="st">&quot;add_plot&quot;</span>)<span class="sc">$</span></span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a>  <span class="fu">add_plot</span>(<span class="at">width =</span> <span class="dv">5</span>, <span class="at">height =</span> <span class="fl">3.5</span>, <span class="at">file_type =</span> <span class="st">&quot;png&quot;</span>, <span class="at">units =</span> <span class="st">&quot;in&quot;</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a>}</span>
+<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a><span class="co">#&gt; Loading required namespace: ggplot2</span></span></code></pre></div>
+<div class="float">
+<img role="img" aria-label="ggplot2 output written into the worksheet" src="data:image/png;base64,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" alt="ggplot2 output written into the worksheet" />
+<div class="figcaption">ggplot2 output written into the worksheet</div>
+</div>
+</div>
+<div id="add-plot-via-rvg" class="section level2">
+<h2>Add plot via <code>{rvg}</code></h2>
+<p>If you want vector graphics that can be modified in spreadsheet
+software the <code>dml_xlsx()</code> device comes in handy. You can pass
+the output via <code>wb_add_drawing()</code>.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">&quot;ggplot2&quot;</span>) <span class="sc">&amp;&amp;</span> <span class="fu">requireNamespace</span>(<span class="st">&quot;rvg&quot;</span>)) {</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="fu">library</span>(rvg)</span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="do">## create rvg example</span></span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(iris, <span class="fu">aes</span>(<span class="at">x =</span> Sepal.Length, <span class="at">y =</span> Petal.Width)) <span class="sc">+</span></span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;With font Bradley Hand&quot;</span>) <span class="sc">+</span></span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_family =</span> <span class="st">&quot;sans&quot;</span>, <span class="at">base_size =</span> <span class="dv">18</span>)</span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a></span>
+<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a>tmp <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="at">fileext =</span> <span class="st">&quot;.xml&quot;</span>)</span>
+<span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a>rvg<span class="sc">::</span><span class="fu">dml_xlsx</span>(<span class="at">file =</span>  tmp, <span class="at">fonts =</span> <span class="fu">list</span>(<span class="at">sans =</span> <span class="st">&quot;Bradley Hand&quot;</span>))</span>
+<span id="cb4-14"><a href="#cb4-14" tabindex="-1"></a><span class="fu">print</span>(p)</span>
+<span id="cb4-15"><a href="#cb4-15" tabindex="-1"></a><span class="fu">dev.off</span>()</span>
+<span id="cb4-16"><a href="#cb4-16" tabindex="-1"></a></span>
+<span id="cb4-17"><a href="#cb4-17" tabindex="-1"></a><span class="co"># Add rvg to the workbook</span></span>
+<span id="cb4-18"><a href="#cb4-18" tabindex="-1"></a>wb<span class="sc">$</span><span class="fu">add_worksheet</span>(<span class="st">&quot;add_drawing&quot;</span>)<span class="sc">$</span></span>
+<span id="cb4-19"><a href="#cb4-19" tabindex="-1"></a>  <span class="fu">add_drawing</span>(<span class="at">xml =</span> tmp)<span class="sc">$</span></span>
+<span id="cb4-20"><a href="#cb4-20" tabindex="-1"></a>  <span class="fu">add_drawing</span>(<span class="at">xml =</span> tmp, <span class="at">dims =</span> <span class="cn">NULL</span>)</span>
+<span id="cb4-21"><a href="#cb4-21" tabindex="-1"></a></span>
+<span id="cb4-22"><a href="#cb4-22" tabindex="-1"></a>}</span>
+<span id="cb4-23"><a href="#cb4-23" tabindex="-1"></a><span class="co">#&gt; Loading required namespace: rvg</span></span>
+<span id="cb4-24"><a href="#cb4-24" tabindex="-1"></a><span class="co">#&gt; Warning: Font families not found on this system and replaced by defaults:</span></span>
+<span id="cb4-25"><a href="#cb4-25" tabindex="-1"></a><span class="co">#&gt; &quot;sans&quot;. Use gdtools::font_family_exists() to check availability.</span></span></code></pre></div>
+</div>
+<div id="add-mschart-plots" class="section level2">
+<h2>Add <code>{mschart}</code> plots</h2>
+<p>If you want native open xml charts, have a look at
+<code>{mschart}</code>. Create one of the chart files and pass it to the
+workbook with <code>wb_add_mschart()</code>. There are two options
+possible. 1. Either the default <code>{mschart}</code> output identical
+to the one in <code>{officer}</code>. Passing a data object and let
+<code>{mschart}</code> prepare the data. In this case
+<code>wb_add_mschart()</code> will add a new data region. 2. Passing a
+<code>wb_data()</code> object to <code>{mschart}</code>. This object
+contains references to the data on the worksheet and allows using data
+“as is”.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">&quot;mschart&quot;</span>)) {</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="fu">library</span>(mschart) <span class="co"># mschart &gt;= 0.4 for openxlsx2 support</span></span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="do">## create chart from mschart object (this creates new input data)</span></span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a>mylc <span class="ot">&lt;-</span> <span class="fu">ms_linechart</span>(</span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a>  <span class="at">data =</span> browser_ts,</span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a>  <span class="at">x =</span> <span class="st">&quot;date&quot;</span>,</span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a>  <span class="at">y =</span> <span class="st">&quot;freq&quot;</span>,</span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a>  <span class="at">group =</span> <span class="st">&quot;browser&quot;</span></span>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a>)</span>
+<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a>wb<span class="sc">$</span><span class="fu">add_worksheet</span>(<span class="st">&quot;add_mschart&quot;</span>)<span class="sc">$</span><span class="fu">add_mschart</span>(<span class="at">dims =</span> <span class="st">&quot;A10:G25&quot;</span>, <span class="at">graph =</span> mylc)</span>
+<span id="cb5-14"><a href="#cb5-14" tabindex="-1"></a></span>
+<span id="cb5-15"><a href="#cb5-15" tabindex="-1"></a></span>
+<span id="cb5-16"><a href="#cb5-16" tabindex="-1"></a><span class="do">## create chart referencing worksheet cells as input</span></span>
+<span id="cb5-17"><a href="#cb5-17" tabindex="-1"></a><span class="co"># write data starting at B2</span></span>
+<span id="cb5-18"><a href="#cb5-18" tabindex="-1"></a>wb<span class="sc">$</span><span class="fu">add_worksheet</span>(<span class="st">&quot;add_mschart - wb_data&quot;</span>)<span class="sc">$</span></span>
+<span id="cb5-19"><a href="#cb5-19" tabindex="-1"></a>  <span class="fu">add_data</span>(<span class="at">x =</span> mtcars, <span class="at">dims =</span> <span class="st">&quot;B2&quot;</span>)<span class="sc">$</span></span>
+<span id="cb5-20"><a href="#cb5-20" tabindex="-1"></a>  <span class="fu">add_data</span>(<span class="at">x =</span> <span class="fu">data.frame</span>(<span class="at">name =</span> <span class="fu">rownames</span>(mtcars)), <span class="at">dims =</span> <span class="st">&quot;A2&quot;</span>)</span>
+<span id="cb5-21"><a href="#cb5-21" tabindex="-1"></a></span>
+<span id="cb5-22"><a href="#cb5-22" tabindex="-1"></a><span class="co"># create wb_data object this will tell this mschart</span></span>
+<span id="cb5-23"><a href="#cb5-23" tabindex="-1"></a><span class="co"># from this PR to create a file corresponding to openxlsx2</span></span>
+<span id="cb5-24"><a href="#cb5-24" tabindex="-1"></a>dat <span class="ot">&lt;-</span> <span class="fu">wb_data</span>(wb, <span class="at">dims =</span> <span class="st">&quot;A2:G10&quot;</span>)</span>
+<span id="cb5-25"><a href="#cb5-25" tabindex="-1"></a></span>
+<span id="cb5-26"><a href="#cb5-26" tabindex="-1"></a><span class="co"># create a few mscharts</span></span>
+<span id="cb5-27"><a href="#cb5-27" tabindex="-1"></a>scatter_plot <span class="ot">&lt;-</span> <span class="fu">ms_scatterchart</span>(</span>
+<span id="cb5-28"><a href="#cb5-28" tabindex="-1"></a>  <span class="at">data =</span> dat,</span>
+<span id="cb5-29"><a href="#cb5-29" tabindex="-1"></a>  <span class="at">x =</span> <span class="st">&quot;mpg&quot;</span>,</span>
+<span id="cb5-30"><a href="#cb5-30" tabindex="-1"></a>  <span class="at">y =</span> <span class="fu">c</span>(<span class="st">&quot;disp&quot;</span>, <span class="st">&quot;hp&quot;</span>)</span>
+<span id="cb5-31"><a href="#cb5-31" tabindex="-1"></a>)</span>
+<span id="cb5-32"><a href="#cb5-32" tabindex="-1"></a></span>
+<span id="cb5-33"><a href="#cb5-33" tabindex="-1"></a>bar_plot <span class="ot">&lt;-</span> <span class="fu">ms_barchart</span>(</span>
+<span id="cb5-34"><a href="#cb5-34" tabindex="-1"></a>  <span class="at">data =</span> dat,</span>
+<span id="cb5-35"><a href="#cb5-35" tabindex="-1"></a>  <span class="at">x =</span> <span class="st">&quot;name&quot;</span>,</span>
+<span id="cb5-36"><a href="#cb5-36" tabindex="-1"></a>  <span class="at">y =</span> <span class="fu">c</span>(<span class="st">&quot;disp&quot;</span>, <span class="st">&quot;hp&quot;</span>)</span>
+<span id="cb5-37"><a href="#cb5-37" tabindex="-1"></a>)</span>
+<span id="cb5-38"><a href="#cb5-38" tabindex="-1"></a></span>
+<span id="cb5-39"><a href="#cb5-39" tabindex="-1"></a>area_plot <span class="ot">&lt;-</span> <span class="fu">ms_areachart</span>(</span>
+<span id="cb5-40"><a href="#cb5-40" tabindex="-1"></a>  <span class="at">data =</span> dat,</span>
+<span id="cb5-41"><a href="#cb5-41" tabindex="-1"></a>  <span class="at">x =</span> <span class="st">&quot;name&quot;</span>,</span>
+<span id="cb5-42"><a href="#cb5-42" tabindex="-1"></a>  <span class="at">y =</span> <span class="fu">c</span>(<span class="st">&quot;disp&quot;</span>, <span class="st">&quot;hp&quot;</span>)</span>
+<span id="cb5-43"><a href="#cb5-43" tabindex="-1"></a>)</span>
+<span id="cb5-44"><a href="#cb5-44" tabindex="-1"></a></span>
+<span id="cb5-45"><a href="#cb5-45" tabindex="-1"></a>line_plot <span class="ot">&lt;-</span> <span class="fu">ms_linechart</span>(</span>
+<span id="cb5-46"><a href="#cb5-46" tabindex="-1"></a>  <span class="at">data =</span> dat,</span>
+<span id="cb5-47"><a href="#cb5-47" tabindex="-1"></a>  <span class="at">x =</span> <span class="st">&quot;name&quot;</span>,</span>
+<span id="cb5-48"><a href="#cb5-48" tabindex="-1"></a>  <span class="at">y =</span> <span class="fu">c</span>(<span class="st">&quot;disp&quot;</span>, <span class="st">&quot;hp&quot;</span>),</span>
+<span id="cb5-49"><a href="#cb5-49" tabindex="-1"></a>  <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;disp&quot;</span>, <span class="st">&quot;hp&quot;</span>)</span>
+<span id="cb5-50"><a href="#cb5-50" tabindex="-1"></a>)</span>
+<span id="cb5-51"><a href="#cb5-51" tabindex="-1"></a></span>
+<span id="cb5-52"><a href="#cb5-52" tabindex="-1"></a><span class="co"># add the charts to the data</span></span>
+<span id="cb5-53"><a href="#cb5-53" tabindex="-1"></a>wb<span class="sc">$</span></span>
+<span id="cb5-54"><a href="#cb5-54" tabindex="-1"></a>  <span class="fu">add_mschart</span>(<span class="at">dims =</span> <span class="st">&quot;F4:L20&quot;</span>, <span class="at">graph =</span> scatter_plot)<span class="sc">$</span></span>
+<span id="cb5-55"><a href="#cb5-55" tabindex="-1"></a>  <span class="fu">add_mschart</span>(<span class="at">dims =</span> <span class="st">&quot;F21:L37&quot;</span>, <span class="at">graph =</span> bar_plot)<span class="sc">$</span></span>
+<span id="cb5-56"><a href="#cb5-56" tabindex="-1"></a>  <span class="fu">add_mschart</span>(<span class="at">dims =</span> <span class="st">&quot;M4:S20&quot;</span>, <span class="at">graph =</span> area_plot)<span class="sc">$</span></span>
+<span id="cb5-57"><a href="#cb5-57" tabindex="-1"></a>  <span class="fu">add_mschart</span>(<span class="at">dims =</span> <span class="st">&quot;M21:S37&quot;</span>, <span class="at">graph =</span> line_plot)</span>
+<span id="cb5-58"><a href="#cb5-58" tabindex="-1"></a></span>
+<span id="cb5-59"><a href="#cb5-59" tabindex="-1"></a><span class="co"># add chartsheet</span></span>
+<span id="cb5-60"><a href="#cb5-60" tabindex="-1"></a>wb<span class="sc">$</span></span>
+<span id="cb5-61"><a href="#cb5-61" tabindex="-1"></a>  <span class="fu">add_chartsheet</span>()<span class="sc">$</span></span>
+<span id="cb5-62"><a href="#cb5-62" tabindex="-1"></a>  <span class="fu">add_mschart</span>(<span class="at">graph =</span> scatter_plot)</span>
+<span id="cb5-63"><a href="#cb5-63" tabindex="-1"></a>}</span>
+<span id="cb5-64"><a href="#cb5-64" tabindex="-1"></a><span class="co">#&gt; Loading required namespace: mschart</span></span>
+<span id="cb5-65"><a href="#cb5-65" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb5-66"><a href="#cb5-66" tabindex="-1"></a><span class="co">#&gt; Attaching package: &#39;mschart&#39;</span></span>
+<span id="cb5-67"><a href="#cb5-67" tabindex="-1"></a><span class="co">#&gt; The following object is masked from &#39;package:ggplot2&#39;:</span></span>
+<span id="cb5-68"><a href="#cb5-68" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb5-69"><a href="#cb5-69" tabindex="-1"></a><span class="co">#&gt;     set_theme</span></span></code></pre></div>
+</div>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

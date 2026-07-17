@@ -2,5 +2,6 @@ panel,check,duplicate_rows,pass
 year_model_real_vrp,unique canonical_name-year,0,TRUE
 year_model_vrp_per_capita,unique canonical_name-year,0,TRUE
 year_model_cons_electro,unique canonical_name-year,0,TRUE
+year_model_ivbo,unique canonical_name-year,0,TRUE
 month_model_ivbo_raw_yoy,unique canonical_name-date,0,TRUE
 month_model_ivbo_1pct_w10,unique canonical_name-date,0,TRUE

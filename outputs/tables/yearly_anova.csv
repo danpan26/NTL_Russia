@@ -1,0 +1,11 @@
+target,specification,comparison,p_value
+real_vrp,log_level,Pool vs Year FE,0.046818049913150896
+real_vrp,log_level,Year FE vs Slopes,0.9614491812934258
+real_vrp,growth,Pool vs Year FE,9.968514806389863e-14
+real_vrp,growth,Year FE vs Slopes,0.19225112903342978
+vrp_per_capita,log_level,Pool vs Year FE,1.2904993792156884e-4
+vrp_per_capita,log_level,Year FE vs Slopes,0.9589595936690122
+vrp_per_capita,growth,Pool vs Year FE,3.4664248288800316e-42
+vrp_per_capita,growth,Year FE vs Slopes,0.24900077260076128
+ivbo,index_vs_ntl_yoy,Pool vs Year FE,1.6302960489787408e-7
+ivbo,index_vs_ntl_yoy,Year FE vs Slopes,0.29808039910328255

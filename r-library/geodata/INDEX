@@ -1,0 +1,28 @@
+bio_oracle              Marine data
+cmip6_world             CMIP6 climate model data
+country_codes           Get country codes
+crop_calendar_sacks     Sacks crop calendar data
+crop_monfreda           Monfreda crop data
+crop_spam               SPAM crop data
+cropland                Cropland distribution data
+elevation_3s            Elevation
+footprint               Human footprint
+gadm                    Administrative boundaries
+geodata-package         Access Geographic Data
+geodata_path            Set the data path
+landcover               Landcover data
+osm                     OpenStreetMap data
+population              population density
+rice_calendar           crop calendar for rice
+soil_af                 Soil data for Africa
+soil_af_elements        Soil elements data for Africa
+soil_af_isda            iSDA soil data for Africa
+soil_af_isda_vsi        iSDA soil data for Africa, virtual connection
+soil_af_water           Soil data for water balance computation (Africa
+                        only)
+soil_world              Global soil data
+soil_world_vsi          Global soil data, virtual connection
+sp_occurrence           Download species occurrence data from GBIF
+travel_time             Travel time to a city or port
+world                   Administrative boundaries
+worldclim_global        WorldClim climate data

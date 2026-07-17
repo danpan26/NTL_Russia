@@ -1,0 +1,6 @@
+model,target,specification,frequency,period_start,period_end,preferred_estimator,estimate,std_error,p_value,nobs
+real_vrp_log_level,real_vrp,log_level,yearly,2016,2021,fe,0.046594058756073045,0.020731939716462058,0.025144709407573233,498
+real_vrp_growth,real_vrp,growth,yearly,2016,2021,pooling,0.05245170373293703,0.009474938172627186,5.390837757073553e-8,434
+vrp_per_capita_log_level,vrp_per_capita,log_level,yearly,2016,2024,fe,0.07322552604441848,0.025644278676478127,0.0044537959102165965,664
+vrp_per_capita_growth,vrp_per_capita,growth,yearly,2016,2024,re,0.04624855326004059,0.03255033414448334,0.15588771469476792,600
+ivbo_index_vs_ntl_yoy,ivbo,index_vs_ntl_yoy,yearly,2018,2025,re,0.001196786039644481,0.013190655429420165,0.9277388022811799,579
